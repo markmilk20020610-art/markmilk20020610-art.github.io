@@ -27,3 +27,35 @@ latte at home with milk frother | Milk & Iced Drinks | informational |
 aeropress vs pour over | Gear & Reviews | commercial |
 cold brew ratio concentrate | Brewing Ratios | informational |
 best budget espresso grinder | Gear & Reviews | commercial |
+
+# --- expanded queue (balanced 6 clusters, from research/coffee_keywords.csv) ---
+espresso ratio chart | Brewing Ratios | informational | Espresso Ratio Chart: Grams In, Grams Out, and Time
+cold brew ratio by weight | Brewing Ratios | informational | Cold Brew Ratio by Weight: How Much Coffee for 1 Liter
+coffee to water ratio drip | Brewing Ratios | informational | Drip Coffee Ratio: How Many Scoops per Cup
+coffee to water ratio chemex | Brewing Ratios | informational | Chemex Ratio: How Much Coffee for a 6-Cup Chemex
+aeropress recipe | Brewing Ratios | informational | AeroPress Recipe for Beginners: Ratio, Time, and Water Temperature
+best espresso machine under $200 | Gear & Reviews | commercial | Best Espresso Machine Under $200
+best pour over coffee dripper | Gear & Reviews | commercial | Best Pour-Over Coffee Dripper for Beginners
+best coffee grinder for french press | Gear & Reviews | commercial | Best Coffee Grinder for French Press
+best cold brew concentrate | Gear & Reviews | commercial | Best Cold Brew Concentrate: Store-Bought vs Homemade
+best french press no plastic | Gear & Reviews | commercial | Best French Press Without Plastic Parts
+why is my espresso sour | Troubleshooting | informational | Why Is My Espresso Sour? 5 Fixes
+why is my espresso watery | Troubleshooting | informational | Why Is My Espresso Watery? How to Fix a Thin Shot
+why does french press coffee taste bad | Troubleshooting | informational | Why Does French Press Coffee Taste Bad? Common Mistakes
+why is my coffee machine leaking water | Troubleshooting | informational | Why Is My Coffee Machine Leaking Water?
+why does my pour over taste bitter | Troubleshooting | informational | Why Does My Pour-Over Taste Bitter?
+moka pot grind size | Beans & Grinding | informational | Moka Pot Grind Size: How Fine Should You Grind
+coffee grinder settings for french press | Beans & Grinding | informational | Coffee Grinder Settings for French Press
+coffee grinder for espresso and french press | Beans & Grinding | commercial | One Grinder for Espresso and French Press?
+does a coffee grinder make a difference | Beans & Grinding | informational | Does a Coffee Grinder Make a Difference?
+can you use coffee grinder for espresso | Beans & Grinding | informational | Can You Use a Coffee Grinder for Espresso?
+latte at home with instant coffee | Milk & Iced Drinks | informational | Latte at Home With Instant Coffee: 3-Minute Recipe
+iced coffee maker | Milk & Iced Drinks | commercial | Iced Coffee Maker: Is It Worth It?
+americano vs cold brew | Milk & Iced Drinks | informational | Americano vs Cold Brew: Taste, Caffeine, and Which to Pick
+milk frother and steamer | Milk & Iced Drinks | commercial | Milk Frother and Steamer: What to Look For
+can you cold brew espresso | Milk & Iced Drinks | informational | Can You Cold Brew Espresso? What Happens
+can you descale espresso machine with vinegar | Machine Care | informational | Can You Descale an Espresso Machine With Vinegar?
+can you clean coffee grinder with rice | Machine Care | informational | Can You Clean a Coffee Grinder With Rice?
+how to backflush espresso machine | Machine Care | informational | How to Backflush an Espresso Machine
+how often to descale coffee machine | Machine Care | informational | How Often Should You Descale Your Coffee Machine?
+can you clean coffee grinder with water | Machine Care | informational | Can You Clean a Coffee Grinder With Water?
