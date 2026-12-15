@@ -139,7 +139,7 @@ def md_to_html(md):
 LOGO_SVG = '''<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#3b2314"/><path d="M9 15h17v9a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6v-9z" fill="#faf6f0"/><path d="M26 17h2.5a4 4 0 0 1 0 8H26" fill="none" stroke="#faf6f0" stroke-width="2.2"/><path d="M13 11c0-2 2-2 2-4M18 11c0-2 2-2 2-4M23 11c0-2 2-2 2-4" stroke="#c07a3e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'''
 
 def layout(cfg, base, *, title, description, canonical_path, content, extra_head="", jsonld=None,
-           og_type="website", active=""):
+           og_type="website", active="", robots="index,follow,max-image-preview:large"):
     full_title = title if title == cfg["brand"] else f"{title} | {cfg['brand']}"
     canonical = cfg["base_url"].rstrip("/") + canonical_path
     og_image = cfg["base_url"].rstrip("/") + "/static/covers/" + (slugify(title) if False else "") + "og-default.svg"
@@ -174,6 +174,7 @@ def layout(cfg, base, *, title, description, canonical_path, content, extra_head
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="robots" content="{esc(robots)}">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:site_name" content="{esc(cfg["brand"])}">
 <meta property="og:type" content="{og_type}">
@@ -212,6 +213,8 @@ def layout(cfg, base, *, title, description, canonical_path, content, extra_head
       <a href="{base}/about/">About us</a>
       <a href="{base}/contact/">Contact</a>
       <a href="{base}/rss.xml">RSS feed</a>
+      <a href="{base}/sitemap.xml">Sitemap</a>
+      <a href="{base}/sitemap.xml">Sitemap</a>
     </div>
     <div>
       <h4>Legal</h4>
@@ -244,6 +247,16 @@ def build_post(cfg, base, p, all_posts):
     canonical_path = f"/posts/{p['slug']}/"
     cover = p.get("cover") or f"covers/{p['slug']}.svg"
     body = md_to_html(p.get("body_md", ""))
+    toc_items = []
+    for line in (p.get("body_md") or "").splitlines():
+        m2 = re.match(r"^##\s+(.*)$", line.strip())
+        if m2:
+            raw = m2.group(1)
+            toc_items.append((slugify(re.sub(r"[*`\[\]()]", "", raw)), raw))
+    toc_html = ""
+    if len(toc_items) >= 3:
+        lis = "".join(f'<li><a href="#{a}">{inline_md(t)}</a></li>' for a, t in toc_items)
+        toc_html = f'<nav class="toc" aria-label="Table of contents"><strong>In this guide</strong><ol>{lis}</ol></nav>'
     takeaways = ""
     if p.get("takeaways"):
         items = "".join(f"<li>{inline_md(x)}</li>" for x in p["takeaways"])
@@ -269,7 +282,8 @@ def build_post(cfg, base, p, all_posts):
     <h1>{esc(p['title'])}</h1>
     <p class="post-meta">By {esc(cfg["author"]["name"])} &middot; Published {esc(fmt_date(p['date']))} &middot; Updated {esc(fmt_date(p.get('updated', p['date'])))} &middot; {esc(str(p.get('reading_minutes', 6)))} min read</p>
     {affiliate_note}
-    <figure class="post-cover"><img src="{base}/static/{esc(cover)}" alt="{esc(p.get('cover_alt') or p['title'])}" width="1200" height="630"></figure>
+    <figure class="post-cover"><img src="{base}/static/{esc(cover)}" alt="{esc(p.get('cover_alt') or p['title'])}" width="1200" height="630" fetchpriority="high"></figure>
+    {toc_html}
     <div class="prose">{body}</div>
     {takeaways}
     {faq_html}
@@ -284,11 +298,17 @@ def build_post(cfg, base, p, all_posts):
     if p.get("faq"):
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"[*`\[\]]", "", x["a"])}} for x in p["faq"]]}
+    root_url = cfg["base_url"].rstrip("/")
+    kw = ", ".join([x for x in ([p.get("target_keyword", "")] + (p.get("tags") or [])) if x])
     article_ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p.get("meta_description", ""),
-                  "image": [cfg["base_url"].rstrip("/") + f"/static/{cover}"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
-                  "author": {"@type": "Organization", "name": cfg["author"]["name"]},
-                  "publisher": {"@type": "Organization", "name": cfg["brand"]},
-                  "mainEntityOfPage": {"@type": "WebPage", "@id": cfg["base_url"].rstrip("/") + canonical_path}}
+                  "image": [root_url + f"/static/{cover}"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
+                  "articleSection": p.get("cluster", ""), "keywords": kw, "wordCount": p.get("word_count", 0),
+                  "inLanguage": cfg.get("language", "en"), "isAccessibleForFree": True,
+                  "author": {"@type": "Organization", "name": cfg["author"]["name"], "url": root_url + "/about/"},
+                  "publisher": {"@type": "Organization", "name": cfg["brand"], "url": root_url + "/",
+                                "logo": {"@type": "ImageObject", "url": root_url + "/static/logo.svg"}},
+                  "isPartOf": {"@type": "Blog", "name": cfg["brand"], "url": root_url + "/"},
+                  "mainEntityOfPage": {"@type": "WebPage", "@id": root_url + canonical_path}}
     bc_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": cfg["base_url"].rstrip("/") + "/"},
         {"@type": "ListItem", "position": 2, "name": "Guides", "item": cfg["base_url"].rstrip("/") + "/posts/"},
@@ -296,7 +316,10 @@ def build_post(cfg, base, p, all_posts):
     og_img = cfg["base_url"].rstrip("/") + f"/static/{cover}"
     return layout(cfg, base, title=p["title"], description=p.get("meta_description", p.get("excerpt", "")), canonical_path=canonical_path,
                   content=content, og_type="article", active="posts", jsonld=[article_ld, bc_ld] + ([faq_ld] if faq_ld else []),
-                  extra_head=f"<!--og:{og_img}-->")
+                  extra_head=(f"<!--og:{og_img}-->"
+                              f'<meta property="article:published_time" content="{esc(p["date"])}">'
+                              f'<meta property="article:modified_time" content="{esc(p.get("updated", p["date"]))}">'
+                              f'<meta property="article:section" content="{esc(p.get("cluster", ""))}">'))
 
 def simple_page(cfg, base, *, slug, title, description, body_md, active=""):
     content = f'''<div class="wrap narrow page-simple"><nav class="breadcrumb"><a href="{base}/">Home</a> <span>/</span> {esc(title)}</nav><h1>{esc(title)}</h1><div class="prose">{md_to_html(body_md)}</div></div>'''
@@ -321,6 +344,34 @@ Good coffee at home should not require a $1,000 espresso machine or a barista co
 ## How we write
 
 Every guide starts with the method, the ratio and the gear we used. We avoid vague advice like "brew until it tastes right" and give you numbers you can adjust. When something depends on your grinder or beans, we say so.
+
+## How we research and test
+
+- We brew each recipe at home on budget gear (drip machines, French press, AeroPress, moka pot and entry-level espresso machines) and record the ratio, grind, brew time and water temperature that worked.
+- Gear picks come from published specifications, hands-on use where we say we used it, and patterns in verified buyer reviews. We do not claim to have tested products we have never handled.
+- Where a number depends on your equipment (burr size, pump pressure, basket size), we say so and give you a range to adjust.
+
+## Corrections policy
+
+If you find an error, email us with the page URL. When we change facts we update the "Updated" date shown on the article. Substantive corrections are noted in the article itself.
+
+## How we make money
+
+{brand} is free to read. We earn from display advertising (Google AdSense) and affiliate links. Advertising and commissions never decide what we recommend: if a cheap tool works, we say so, and we tell you when the upgrade is not worth it.
+
+## How we research and test
+
+- We brew each recipe at home on budget gear (drip machines, French press, AeroPress, moka pot and entry-level espresso machines) and record the ratio, grind, brew time and water temperature that worked.
+- Gear picks come from published specifications, hands-on use where we say we used it, and patterns in verified buyer reviews. We do not claim to have tested products we have never handled.
+- Where a number depends on your equipment (burr size, pump pressure, basket size), we say so and give you a range to adjust.
+
+## Corrections policy
+
+If you find an error, email us with the page URL. When we change facts we update the "Updated" date shown on the article. Substantive corrections are noted in the article itself.
+
+## How we make money
+
+{brand} is free to read. We earn from display advertising (Google AdSense) and affiliate links. Advertising and commissions never decide what we recommend: if a cheap tool works, we say so, and we tell you when the upgrade is not worth it.
 
 ## Editorial team
 
@@ -504,16 +555,24 @@ def build(local=False):
 </div></section>'''
     home_content = hero + f'''<section class="wrap section"><div class="section-head"><h2>Latest guides</h2><a href="{base}/posts/">View all &rarr;</a></div><div class="grid grid-3">{cards or '<p>No posts yet.</p>'}</div></section>
 <section class="wrap section"><div class="section-head"><h2>Browse by topic</h2></div><div class="cluster-grid">{cluster_tiles}</div></section>'''
-    home_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": cfg["brand"], "url": cfg["base_url"].rstrip("/") + "/",
-               "description": cfg["description"]}
+    root_url = cfg["base_url"].rstrip("/")
+    org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": cfg["brand"], "url": root_url + "/",
+              "logo": {"@type": "ImageObject", "url": root_url + "/static/logo.svg"},
+              "email": cfg.get("contact_email", "")}
+    home_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": cfg["brand"], "url": root_url + "/",
+               "description": cfg["description"], "inLanguage": cfg.get("language", "en"),
+               "publisher": {"@type": "Organization", "name": cfg["brand"], "url": root_url + "/"}}
     write("", layout(cfg, base, title=cfg["brand"], description=cfg["description"], canonical_path="/", content=home_content,
-                     active="home", jsonld=[home_ld]))
+                     active="home", jsonld=[home_ld, org_ld]))
     urls.append(("/", datetime.date.today().isoformat(), "1.0"))
 
     # ---- posts archive
     archive_cards = "".join(post_card(base, p) for p in posts)
     archive = f'''<section class="wrap section"><nav class="breadcrumb"><a href="{base}/">Home</a> <span>/</span> Guides</nav><h1>All guides</h1><p class="lead">Every brewing guide, gear review and troubleshooting article on {esc(cfg["brand"])}.</p><div class="grid grid-3">{archive_cards or '<p>No posts yet.</p>'}</div></section>'''
-    write("posts/", layout(cfg, base, title="All Guides", description=f"All coffee guides, reviews and troubleshooting articles on {cfg['brand']}.", canonical_path="/posts/", content=archive, active="posts"))
+    def itemlist(items, name):
+        return {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(items),
+                "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": cfg["base_url"].rstrip("/") + f"/posts/{x['slug']}/", "name": x["title"]} for i, x in enumerate(items)]}
+    write("posts/", layout(cfg, base, title="All Guides", description=f"All coffee guides, reviews and troubleshooting articles on {cfg['brand']}.", canonical_path="/posts/", content=archive, active="posts", jsonld=[itemlist(posts, "All Guides")]))
     urls.append(("/posts/", datetime.date.today().isoformat(), "0.8"))
 
     # ---- category pages
@@ -521,7 +580,7 @@ def build(local=False):
         cp = [p for p in posts if p.get("cluster") == c["name"]]
         body = "".join(post_card(base, p) for p in cp)
         html_ = f'''<section class="wrap section"><nav class="breadcrumb"><a href="{base}/">Home</a> <span>/</span> <a href="{base}/posts/">Guides</a> <span>/</span> {esc(c["name"])}</nav><h1>{esc(c["name"])}</h1><p class="lead">{esc(c.get("desc", ""))}</p><div class="grid grid-3">{body or '<p>New guides coming soon.</p>'}</div></section>'''
-        write(f"category/{c['slug']}/", layout(cfg, base, title=c["name"], description=c.get("desc", ""), canonical_path=f"/category/{c['slug']}/", content=html_, active="posts"))
+        write(f"category/{c['slug']}/", layout(cfg, base, title=c["name"], description=c.get("desc", ""), canonical_path=f"/category/{c['slug']}/", content=html_, active="posts", jsonld=[itemlist(cp, c["name"])]))
         urls.append((f"/category/{c['slug']}/", datetime.date.today().isoformat(), "0.6"))
 
     # ---- posts
@@ -536,7 +595,7 @@ def build(local=False):
 
     # ---- 404
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
-        f.write(layout(cfg, base, title="Page not found", description="Page not found", canonical_path="/404.html",
+        f.write(layout(cfg, base, title="Page not found", description="Page not found", canonical_path="/404.html", robots="noindex,follow",
                        content=f'<div class="wrap narrow page-simple"><h1>404 &mdash; Page not found</h1><p>The page you are looking for does not exist. <a href="{base}/">Go back home</a> or <a href="{base}/posts/">browse all guides</a>.</p></div>'))
 
     # ---- sitemap / robots / rss
