@@ -3,8 +3,9 @@
 零成本英文内容站：DeepSeek 写稿 → Python 生成静态站 → GitHub Actions 每周一/三/五 自动出草稿 PR → 你点 Merge 即发布到 GitHub Pages → IndexNow 推送 → 后续接 AdSense / Monetag。
 
 - **品牌名**：Budget Home Coffee（咖啡预算入门站，定位 "Cafe-quality coffee at home, without the $1,000 price tag."）
-- **已上线地址（GitHub Pages，免费）**：https://markmilk20020610-art.github.io/budgethomecoffee/
-- **仓库**：https://github.com/markmilk20020610-art/budgethomecoffee （已推送 main，Pages 已开启 workflow 部署）
+- **已上线地址（GitHub Pages 用户站根域名，免费）**：https://markmilk20020610-art.github.io/
+- **主仓库（现役）**：https://github.com/markmilk20020610-art/markmilk20020610-art.github.io （根域名站点，Pages = workflow 部署）
+- **旧仓库（仅做 301/跳转）**：https://github.com/markmilk20020610-art/budgethomecoffee （`/budgethomecoffee/` 自动跳到根域名；原因：AdSense 的「Your site」只接受根域名，不接受带子目录的 URL）
 - **免费域名结论（2026-12-15）**：is-a.dev 已撤申请（其条款只收「软件开发相关 + 非商业」站点，咖啡博客不符合，PR #65852 已由我们说明并关闭）
 - **域名策略**：先用 GitHub Pages 地址（免费、已收录、IndexNow 正常）；免费通用子域 `eu.org` 可作备选（见下文）；有预算后第一时间买 `budgethomecoffee.com`
 - **现金成本**：¥0（GitHub 仓库 + Actions + Pages 全免费；DeepSeek 约 ¥0.02–0.05/篇）
@@ -77,7 +78,7 @@ git push -u origin main
    - Name: `DEEPSEEK_API_KEY`
    - Secret: 你的 DeepSeek key
 5. 仓库 **Actions → Daily blog publish → Run workflow**：`count` 填 `3` 手动跑一次。
-6. 完成后访问：`https://markmilk20020610-art.github.io/budgethomecoffee/`
+6. 完成后访问：`https://markmilk20020610-art.github.io/`
 
 之后每周一/三/五 北京时间 15:00 自动生成 1 篇草稿并开一个审核 PR（见下文「审核制运营」）。
 
@@ -103,7 +104,7 @@ git push -u origin main
 
 替代路线，按推荐顺序：
 
-1. **先不动**（当前方案）：`https://markmilk20020610-art.github.io/budgethomecoffee/` 完全免费、可被 Google/Bing 收录、IndexNow 正常推送。SEO 起步阶段这不是瓶颈。
+1. **先用根域名 github.io**（当前方案）：`https://markmilk20020610-art.github.io/` 完全免费、可被 Google/Bing 收录、IndexNow 正常推送，且 AdSense 注册页的「Your site」能通过校验（它只收根域名，不收 `github.io/budgethomecoffee/` 这种带子目录的地址）。SEO 起步阶段这不是瓶颈。
 2. **免费通用子域 `eu.org`**（可选，需等人工审批，可能数周）：`budgethomecoffee.eu.org`。它接受个人/非商业内容站，但不支持 CNAME 直连，需要先把 NS 指到 Cloudflare 免费 DNS，再在 Cloudflare 里加 CNAME → `markmilk20020610-art.github.io`。要做时告诉我，我来配置。
 3. **有收入/预算后直接买 `budgethomecoffee.com`**（约 $10/年，Cloudflare/Porkbun 注册）：一步到位，AdSense 审核通过率也更高。切换只需：
 
@@ -122,6 +123,7 @@ git add -A && git commit -m "chore: switch to budgethomecoffee.com" && git push
 - **Google AdSense**：`"adsense_client": "ca-pub-xxxxxxxxxxxxxxxx"`（自动加脚本 + 生成 `ads.txt`）
 - **Monetag**：`"monetag_zone": "1234567"`（自动加 SDK）
 - 注意：`*.github.io` / `*.is-a.dev` 这类免费子域名申请 AdSense 通过率不如自有 .com；**Monetag 明确不支持免费托管平台**，所以 Monetag 建议等换成自己的 .com 后再接；GitHub Pages 上先冲 AdSense。
+- AdSense 注册时「Your site」填 **`https://markmilk20020610-art.github.io`**（根域名、不带 `/budgethomecoffee/`）；付款国家/地区必须选 **China**（不要留 United States，创建后不能改）；拿到 `ca-pub-...` 后填进 `config.json` 的 `adsense_client`，构建时会自动注入 `adsbygoogle.js` 并在根目录生成 `ads.txt`。
 
 ## 内容与 SEO
 
@@ -139,7 +141,10 @@ git add -A && git commit -m "chore: switch to budgethomecoffee.com" && git push
 - [x] GitHub Actions Secret `DEEPSEEK_API_KEY` 已添加（2026-12-15）
 - [x] is-a.dev PR #65852 已提并按条款说明关闭（is-a.dev 只收软件开发+非商业站，不适合咖啡博客）；域名策略见「第三步」
 - [x] 工作流已改为审核制：每周一/三/五 自动出草稿 PR，你 Merge 即发布
-- [ ] 用 GSC / Bing Webmaster 验证站点、提交 sitemap（`https://markmilk20020610-art.github.io/budgethomecoffee/sitemap.xml`）
+- [ ] 用 GSC / Bing Webmaster 验证站点、提交 sitemap（`https://markmilk20020610-art.github.io/sitemap.xml`）
 - [ ] 把 `config.json` 的 `contact_email` 改成你常用的邮箱（当前是 GitHub 邮箱）
 - [ ] 文章满 20–30 篇后申请 AdSense；同步注册 Payoneer 与 Amazon Associates
-- [x] 定时草稿任务：Actions → Blog ops (draft 3x/week + deploy on merge)（周一/三/五 07:00 UTC = 北京 15:00，可手动 Run workflow）；已实测：定时/手动触发出稿→QA→自动开/更新审核 PR #1（现有 2 篇草稿）；push 到 main 的 deploy（QA→构建→Pages→IndexNow）也已跑通
+- [x] 定时草稿任务：Actions → Blog ops (draft 3x/week + deploy on merge)（周一/三/五 07:00 UTC = 北京 15:00，可手动 Run workflow）；已实测：出稿→QA→自动开/更新审核 PR→合并后 deploy 自动部署
+- [x] 2026-12-15 迁到 GitHub Pages 用户站根域名 `https://markmilk20020610-art.github.io/`（新建仓库 `markmilk20020610-art.github.io`，`base_path=''`），旧 `/budgethomecoffee/` 地址保留跳转；目的：AdSense 注册页只接受根域名
+- [ ] AdSense：用户注册（Your site 填 `https://markmilk20020610-art.github.io`，付款国家选 China）→ 拿到 `ca-pub-...` 发我 → 我写入 `config.json` 并部署 → 用户点验证/申请审核
+- [ ] Amazon Associates：用户注册（Amazon.com，站点填根域名，收款用 Payoneer USD 账户）→ 拿到 Tracking ID 发我 → 我加 `amazon_tag` 与带货链接

@@ -2,8 +2,8 @@
   "brand": "Budget Home Coffee",
   "tagline": "Cafe-quality coffee at home, without the $1,000 price tag.",
   "description": "Beginner-friendly brewing guides, ratios, troubleshooting and budget gear picks for making great coffee at home.",
-  "base_url": "https://markmilk20020610-art.github.io/budgethomecoffee",
-  "base_path": "/budgethomecoffee",
+  "base_url": "https://markmilk20020610-art.github.io",
+  "base_path": "",
   "language": "en",
   "author": {
     "name": "Budget Home Coffee Editorial",
@@ -16,11 +16,35 @@
   "pexels_api_key": "",
   "affiliate_disclosure": "As an Amazon Associate, Budget Home Coffee earns from qualifying purchases.",
   "clusters": [
-    {"name": "Brewing Ratios", "slug": "brewing-ratios", "desc": "Coffee-to-water ratios, grind sizes and brew times for every method."},
-    {"name": "Gear & Reviews", "slug": "gear-reviews", "desc": "Budget espresso machines, grinders and accessories that are actually worth buying."},
-    {"name": "Troubleshooting", "slug": "troubleshooting", "desc": "Fix sour, bitter, weak or watery coffee in minutes."},
-    {"name": "Beans & Grinding", "slug": "beans-grinding", "desc": "What beans to buy and how to dial in your grinder."},
-    {"name": "Milk & Iced Drinks", "slug": "milk-iced-drinks", "desc": "Lattes, cold brew and iced coffee at home without the cafe bill."},
-    {"name": "Machine Care", "slug": "machine-care", "desc": "Cleaning and descaling guides to keep your gear running for years."}
+    {
+      "name": "Brewing Ratios",
+      "slug": "brewing-ratios",
+      "desc": "Coffee-to-water ratios, grind sizes and brew times for every method."
+    },
+    {
+      "name": "Gear & Reviews",
+      "slug": "gear-reviews",
+      "desc": "Budget espresso machines, grinders and accessories that are actually worth buying."
+    },
+    {
+      "name": "Troubleshooting",
+      "slug": "troubleshooting",
+      "desc": "Fix sour, bitter, weak or watery coffee in minutes."
+    },
+    {
+      "name": "Beans & Grinding",
+      "slug": "beans-grinding",
+      "desc": "What beans to buy and how to dial in your grinder."
+    },
+    {
+      "name": "Milk & Iced Drinks",
+      "slug": "milk-iced-drinks",
+      "desc": "Lattes, cold brew and iced coffee at home without the cafe bill."
+    },
+    {
+      "name": "Machine Care",
+      "slug": "machine-care",
+      "desc": "Cleaning and descaling guides to keep your gear running for years."
+    }
   ]
 }
