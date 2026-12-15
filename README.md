@@ -145,6 +145,6 @@ git add -A && git commit -m "chore: switch to budgethomecoffee.com" && git push
 - [ ] 把 `config.json` 的 `contact_email` 改成你常用的邮箱（当前是 GitHub 邮箱）
 - [ ] 文章满 20–30 篇后申请 AdSense；同步注册 Payoneer 与 Amazon Associates
 - [x] 定时草稿任务：Actions → Blog ops (draft 3x/week + deploy on merge)（周一/三/五 07:00 UTC = 北京 15:00，可手动 Run workflow）；已实测：出稿→QA→自动开/更新审核 PR→合并后 deploy 自动部署
-- [x] 2026-12-15 迁到 GitHub Pages 用户站根域名 `https://markmilk20020610-art.github.io/`（新建仓库 `markmilk20020610-art.github.io`，`base_path=''`），旧 `/budgethomecoffee/` 地址保留跳转；目的：AdSense 注册页只接受根域名
+- [x] 2026-12-15 迁到 GitHub Pages 用户站根域名 `https://markmilk20020610-art.github.io/`（新建仓库 `markmilk20020610-art.github.io`，`base_path=''`），旧 `/budgethomecoffee/` 地址保留跳转；目的：AdSense 注册页只接受根域名。新仓库已配好 Pages(workflow)、Secret、PR 权限，审核 PR 在新仓库 #1
 - [ ] AdSense：用户注册（Your site 填 `https://markmilk20020610-art.github.io`，付款国家选 China）→ 拿到 `ca-pub-...` 发我 → 我写入 `config.json` 并部署 → 用户点验证/申请审核
 - [ ] Amazon Associates：用户注册（Amazon.com，站点填根域名，收款用 Payoneer USD 账户）→ 拿到 Tracking ID 发我 → 我加 `amazon_tag` 与带货链接
