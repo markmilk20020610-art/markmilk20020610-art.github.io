@@ -150,6 +150,16 @@ def layout(cfg, base, *, title, description, canonical_path, content, extra_head
     ads = ""
     if cfg.get("adsense_client"):
         ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(cfg["adsense_client"])}" crossorigin="anonymous"></script>')
+    verify = ""
+    if cfg.get("google_site_verification"):
+        verify += f'<meta name="google-site-verification" content="{esc(cfg["google_site_verification"])}">'
+    if cfg.get("bing_site_verification"):
+        verify += f'<meta name="msvalidate.01" content="{esc(cfg["bing_site_verification"])}">'
+    verify = ""
+    if cfg.get("google_site_verification"):
+        verify += f'<meta name="google-site-verification" content="{esc(cfg["google_site_verification"])}">'
+    if cfg.get("bing_site_verification"):
+        verify += f'<meta name="msvalidate.01" content="{esc(cfg["bing_site_verification"])}">'
     monetag = ""
     if cfg.get("monetag_zone"):
         monetag = f'<script src="//libtl.com/sdk.js" data-zone="{esc(cfg["monetag_zone"])}" data-sdk="show_{esc(cfg["monetag_zone"])}"></script>'
@@ -174,6 +184,7 @@ def layout(cfg, base, *, title, description, canonical_path, content, extra_head
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{esc(og_image)}">
 <meta name="theme-color" content="#3b2314">
+{verify}
 <link rel="icon" href="{base}/static/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(cfg["brand"])}" href="{base}/rss.xml">
 <link rel="stylesheet" href="{base}/static/style.css">
