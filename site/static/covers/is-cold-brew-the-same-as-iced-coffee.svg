@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2a24"/><stop offset="1" stop-color="#5b6e4e"/></linearGradient>
+<radialGradient id="hl" cx="18%" cy="0%" r="75%"><stop offset="0" stop-color="#f1e9d8" stop-opacity="0.20"/><stop offset="1" stop-color="#f1e9d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="vg" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.38"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="tshadow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.38"/></filter>
+<filter id="es" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.42"/></filter>
+<linearGradient id="goldbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#b97a33"/></linearGradient>
+<defs>
+<radialGradient id="cbg" cx="32%" cy="22%" r="88%">
+ <stop offset="0" stop-color="#7a4c2b"/><stop offset="0.42" stop-color="#42261a"/><stop offset="1" stop-color="#160b05"/>
+</radialGradient>
+<linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#fff0c9"/><stop offset="0.35" stop-color="#f0c078"/><stop offset="0.68" stop-color="#c98a3f"/><stop offset="1" stop-color="#8a5623"/>
+</linearGradient>
+<linearGradient id="cgoldV" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#ffe9bd"/><stop offset="1" stop-color="#b97a33"/>
+</linearGradient>
+<linearGradient id="ccup" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0" stop-color="#fffdf8"/><stop offset="0.55" stop-color="#f6ecdc"/><stop offset="1" stop-color="#d8c2a4"/>
+</linearGradient>
+<linearGradient id="ccoffee" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#d99a52"/><stop offset="0.45" stop-color="#95591f"/><stop offset="1" stop-color="#45230d"/>
+</linearGradient>
+<linearGradient id="csteam" x1="0" y1="1" x2="0" y2="0">
+ <stop offset="0" stop-color="#ffd49a" stop-opacity="0"/><stop offset="0.45" stop-color="#ffe2b8" stop-opacity="0.95"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/>
+</linearGradient>
+<filter id="cblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.9"/></filter>
+<filter id="cblur2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+</defs>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#hl)"/>
+<circle cx="1010" cy="140" r="230" fill="#f1e9d8" opacity="0.06"/>
+<circle cx="1140" cy="540" r="160" fill="#f1e9d8" opacity="0.07"/>
+<g filter="url(#es)"><g transform="translate(872,150) scale(4.21875)">
+<circle cx="32" cy="32" r="31" fill="url(#cbg)"/>
+<circle cx="32" cy="32" r="29.1" fill="none" stroke="url(#cgold)" stroke-width="1.9"/>
+<circle cx="32" cy="32" r="26.4" fill="none" stroke="#ffe6b8" stroke-width="0.55" opacity="0.38"/>
+<path d="M8.6 27.5 A24.5 24.5 0 0 1 29.5 8.2" fill="none" stroke="#fff1d6" stroke-width="1.5" opacity="0.38" stroke-linecap="round" filter="url(#cblur)"/>
+<ellipse cx="32" cy="49" rx="18" ry="3.8" fill="#0d0602" opacity="0.6" filter="url(#cblur2)"/>
+<ellipse cx="32" cy="47.2" rx="15.8" ry="3.1" fill="url(#cgoldV)"/>
+<ellipse cx="32" cy="46.4" rx="13.2" ry="2.1" fill="#fff3dd" opacity="0.5"/>
+<path d="M19.4 31.4 h22.8 v7.4 c0 4.8 -3.9 7.5 -8.3 7.5 h-6.2 c-4.4 0 -8.3 -2.7 -8.3 -7.5 z" fill="url(#ccup)"/>
+<path d="M19.4 31.4 h4.6 v14.9 h-1.4 c-2 0 -3.2 -1.5 -3.2 -3.8 z" fill="#ffffff" opacity="0.6"/>
+<path d="M42.2 33.9 h3.5 a4.5 4.5 0 0 1 0 9 h-4.3" fill="none" stroke="url(#cgoldV)" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M42.2 33.9 h3.5 a4.5 4.5 0 0 1 0 9 h-4.3" fill="none" stroke="#fff6e6" stroke-width="0.75" opacity="0.55" stroke-linecap="round"/>
+<ellipse cx="30.8" cy="31.6" rx="11.4" ry="3" fill="url(#ccoffee)"/>
+<ellipse cx="27.6" cy="31.1" rx="6" ry="1.25" fill="#f0bd77" opacity="0.6" filter="url(#cblur)"/>
+<path d="M23.5 31.5 c2.2 -1.3 5.2 -1.3 7.4 0" fill="none" stroke="#ffe6c2" stroke-width="0.75" opacity="0.7" stroke-linecap="round"/>
+<path d="M25.6 26.4 c-1.7 -2.2 1.7 -3.3 0 -5.5 c-1.2 -1.6 0.5 -2.6 0.4 -3.8" fill="none" stroke="url(#csteam)" stroke-width="2" stroke-linecap="round" filter="url(#cblur)"/>
+<path d="M31.8 25.2 c-1.7 -2.3 1.7 -3.4 0 -5.7 c-1.2 -1.6 0.5 -2.7 0.4 -3.9" fill="none" stroke="url(#csteam)" stroke-width="2.2" stroke-linecap="round" filter="url(#cblur)"/>
+<path d="M38 26.4 c-1.7 -2.2 1.7 -3.3 0 -5.5 c-1.2 -1.6 0.5 -2.6 0.4 -3.8" fill="none" stroke="url(#csteam)" stroke-width="2" stroke-linecap="round" filter="url(#cblur)"/>
+</g></g>
+<text x="80" y="205" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#f1e9d8" opacity="0.78">MILK &amp; ICED DRINKS</text>
+<text x="80" y="318" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#f1e9d8" filter="url(#tshadow)">Is Cold Brew the Same</text><text x="80" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#f1e9d8" filter="url(#tshadow)">as Iced Coffee?</text>
+<rect x="80" y="556" width="96" height="8" rx="4" fill="url(#goldbar)"/>
+<text x="196" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="#f1e9d8" opacity="0.72">BUDGET HOME COFFEE</text>
+<rect width="1200" height="630" fill="url(#vg)"/>
+<rect width="1200" height="630" filter="url(#grain)" opacity="0.10" style="mix-blend-mode:overlay"/>
+</svg>
